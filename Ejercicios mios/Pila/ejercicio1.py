@@ -33,17 +33,41 @@ class PilaEncadenada:
         self.__tope=nodo
         self.__cantidad+=1
 
-    def factorial(self,n):
-        if n==0:
+    def suprimir(self):
+            if self.vacia():
+                raise Exception("Pila vacia")
+            else:
+                elemento = self.__tope.getDato()
+                self.__tope = self.__tope.getSiguiente()
+                self.__cantidad -= 1
+                return elemento
+    
+    def factorial(self):
+        if self.__cantidad==0:
             return 1
         else:
-            res= n * self.factorial(n-1)
+            elemento= self.suprimir()
+            res= elemento * self.factorial()
             return res
+
+    def mostrar(self):
+            if not self.vacia():
+                actual = self.__tope
+                while actual is not None:
+                    print(f"[ {actual.getDato()} ]")
+                    actual = actual.getSiguiente()
+    
 
 def test():
     p=PilaEncadenada()
     try:
-        print("Factorial de 5:", p.factorial(5))
+        p.insertar(1)
+        p.insertar(2)
+        p.insertar(3)
+        p.insertar(4)
+        p.insertar(5)
+        
+        print("El factorial es:", p.factorial())
     except Exception as e:
         print(e)
 
